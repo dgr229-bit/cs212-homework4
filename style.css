@@ -1,0 +1,232 @@
+/* =========================================================
+   STEP 1: RESPONSIVE DESIGN (MOBILE-FIRST)
+   ========================================================= */
+
+/* Reset / base */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: lightgray;
+  line-height: 1.5;
+}
+
+/* Responsive images */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* =========================================================
+   Layout (Mobile First)
+   ========================================================= */
+
+.page-grid {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr;   /* mobile */
+  grid-template-rows: auto auto 1fr;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+/* Header */
+.header {
+  background: white;
+  padding: 1rem;
+  border-radius: 10px;
+
+  /* STEP 3: sticky header */
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* Sidebar navigation */
+.sidebar {
+  background: white;
+  padding: 1rem;
+  border-radius: 10px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.sidebar a {
+  text-decoration: none;
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  color: black;
+  background-color: #f2f2f2;
+}
+
+/* Main content */
+.main {
+  background: white;
+  padding: 1rem;
+  border-radius: 10px;
+}
+
+/* =========================================================
+   Breakpoint: 480px
+   ========================================================= */
+@media (min-width: 480px) {
+  .page-grid {
+    padding: 1.25rem;
+  }
+}
+
+/* =========================================================
+   Breakpoint: 768px (tablet)
+   ========================================================= */
+@media (min-width: 768px) {
+  .page-grid {
+    grid-template-columns: 220px 1fr;
+    grid-template-rows: auto 1fr;
+    align-items: start;
+  }
+
+  .header {
+    grid-column: 1 / -1;
+  }
+
+  .sidebar {
+    grid-column: 1 / 2;
+  }
+
+  .main {
+    grid-column: 2 / 3;
+    padding: 1.5rem;
+  }
+}
+
+/* =========================================================
+   Breakpoint: 1024px (desktop)
+   ========================================================= */
+@media (min-width: 1024px) {
+  .page-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+
+  .main {
+    padding: 2rem;
+  }
+}
+
+/* =========================================================
+   STEP 2: Skills Section (Transforms + Transitions)
+   ========================================================= */
+
+#skills ul {
+  list-style: none;
+  display: grid;
+  gap: 0.75rem;
+  padding: 0;
+  margin-top: 1rem;
+}
+
+#skills li {
+  background-color: #f2f2f2;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+
+  transition:
+    transform 200ms ease,
+    box-shadow 200ms ease,
+    background-color 200ms ease;
+}
+
+#skills li:hover {
+  transform: scale(1.05) rotate(-0.5deg);
+  background-color: #e6e6e6;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+}
+
+/* =========================================================
+   STEP 3: Project Images (Float + Hover)
+   ========================================================= */
+
+.project-images img {
+  float: left;
+  width: 30%;
+  margin: 0 2% 1rem 0;
+  border-radius: 10px;
+
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.project-images img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+}
+
+/* Clear floats */
+.project-images::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+/* Mobile: stack images */
+@media (max-width: 767px) {
+  .project-images img {
+    float: none;
+    width: 100%;
+    margin-right: 0;
+  }
+}
+/* =========================================================
+   STEP 4: Display Properties (Flex + Grid) + Resume Button
+   ========================================================= */
+
+/* Projects section uses GRID */
+.projects-grid {
+  display: grid;
+  grid-template-columns: 1fr;   /* mobile */
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.project-card {
+  background: #f2f2f2;
+  padding: 1rem;
+  border-radius: 12px;
+}
+
+/* On tablet/desktop, make projects into columns */
+@media (min-width: 768px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Resume button (transition + hover) */
+.resume-btn {
+  margin-top: 0.75rem;
+  display: inline-block;
+  text-align: center;
+
+  background: #222;
+  color: white;
+
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  text-decoration: none;
+
+  transition: transform 200ms ease, background-color 200ms ease, box-shadow 200ms ease;
+}
+
+.resume-btn:hover {
+  transform: translateY(-2px);
+  background-color: #000;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+}
+
